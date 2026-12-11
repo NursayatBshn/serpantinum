@@ -3,6 +3,9 @@ import QtQuick.Window
 import Quickshell.Io
 import Quickshell.Services.Mpris
 import "../"
+import "../reusables"
+import "redactor"
+import "LockIntro.js" as LockIntro
 
 FocusScope {
     id: lockScreenRoot
@@ -20,6 +23,7 @@ FocusScope {
     property alias idleTimer: idleTimer
     property alias introStartDelayTimer: introStartDelayTimer
     property alias introSequence: introSequence
+    property alias introLayer: introLayer
 
     anchors.fill: parent
     focus: true
@@ -213,14 +217,14 @@ FocusScope {
     property bool isMediaActive: player !== null && player.playbackState !== MprisPlaybackState.Stopped && player.trackTitle !== ""
 
     function formatMusicTime(sec) {
-        sec = Math.floor(sec || 0);
-        let m = Math.floor(sec / 60), s = sec % 60;
-        return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+        return MprisController.formatTime(sec);
     }
 
     property bool powerMenuOpen: false
     property bool inputActive: lockUI.inputActive
     property bool isPlayingIntro: !root.staticLock
+    readonly property string introAnimation: root.introAnimation
+    readonly property int introDuration: LockIntro.duration(introAnimation)
 
     property real centerReveal: 0.0
     property real wingsReveal: 0.0
@@ -428,33 +432,37 @@ FocusScope {
     property real contentReveal: root.staticLock ? 1.0 : 0.0
     property real mainOpacity: 1.0
 
-    property bool isSysSubscribed: false
-    property bool isSpectrumSubscribed: false
-    function updateSysSubscription() {
-        if (lockScreenRoot.wingsReveal > 0.98 && !isSysSubscribed) {
-            SysData.subscribe();
-            isSysSubscribed = true;
-        } else if (lockScreenRoot.wingsReveal <= 0.98 && isSysSubscribed) {
-            SysData.unsubscribe();
-            isSysSubscribed = false;
+    function _layoutHasWidgetKeys(keys) {
+        let _rev = LockLayoutStore.revision;
+        let models = [LockLayoutStore.panelItems, LockLayoutStore.screenItems];
+        for (let m = 0; m < models.length; m++) {
+            let model = models[m];
+            if (!model) continue;
+            for (let i = 0; i < model.count; i++) {
+                let row = model.get(i);
+                if (!row) continue;
+                let key = LockElementRegistry.widgetKey(row.itype);
+                if (key && keys.indexOf(key) !== -1) return true;
+            }
         }
+        return false;
     }
 
-    function updateSpectrumConsumer() {
-        let shouldSubscribe = lockScreenRoot.wingsReveal > 0.98;
-        if (shouldSubscribe && !lockScreenRoot.isSpectrumSubscribed) {
-            Spectrum.registerConsumer();
-            lockScreenRoot.isSpectrumSubscribed = true;
-        } else if (!shouldSubscribe && lockScreenRoot.isSpectrumSubscribed) {
-            Spectrum.unregisterConsumer();
-            lockScreenRoot.isSpectrumSubscribed = false;
-        }
+    readonly property bool layoutUsesSysData: _layoutHasWidgetKeys(["cpu", "ram", "temp", "disk"])
+    readonly property bool layoutUsesSpectrum: _layoutHasWidgetKeys(["music", "visualizer"])
+
+    SubscriptionGate {
+        target: SysData
+        wanted: lockScreenRoot.wingsReveal > 0.98 && lockScreenRoot.layoutUsesSysData
+    }
+
+    SubscriptionGate {
+        target: Spectrum
+        wanted: lockScreenRoot.wingsReveal > 0.98 && lockScreenRoot.layoutUsesSpectrum
     }
 
     onWingsRevealChanged: {
         if (wingsReveal > 0 && !wingsEverNeeded) wingsEverNeeded = true;
-        updateSysSubscription();
-        updateSpectrumConsumer();
     }
 
 
@@ -515,17 +523,6 @@ FocusScope {
         }
     }
 
-    Component.onDestruction: {
-        if (lockScreenRoot.isSpectrumSubscribed) {
-            Spectrum.unregisterConsumer();
-            lockScreenRoot.isSpectrumSubscribed = false;
-        }
-        if (isSysSubscribed) {
-            SysData.unsubscribe();
-            isSysSubscribed = false;
-        }
-    }
-
     Connections {
         target: rootLock
         function onLockedChanged() {
@@ -577,27 +574,14 @@ FocusScope {
     SequentialAnimation {
         id: introSequence
 
-        ParallelAnimation {
-            NumberAnimation {
-                target: lockScreenRoot
-                property: "panelReveal"
-                from: 0.0
-                to: 1.0
-                duration: 600
-                easing.type: Easing.Linear
-            }
-
-            SequentialAnimation {
-                PauseAnimation { duration: 460 }
-                NumberAnimation {
-                    target: lockScreenRoot
-                    property: "contentReveal"
-                    from: 0.0
-                    to: 1.0
-                    duration: 140
-                    easing.type: Easing.OutCubic
-                }
-            }
+        PropertyAction { target: lockScreenRoot; property: "contentReveal"; value: 1.0 }
+        NumberAnimation {
+            target: lockScreenRoot
+            property: "panelReveal"
+            from: 0.0
+            to: 1.0
+            duration: lockScreenRoot.introDuration
+            easing.type: Easing.Linear
         }
 
         PropertyAction { target: lockScreenRoot; property: "isPlayingIntro"; value: false }
@@ -650,5 +634,11 @@ FocusScope {
                 screenRoot: lockScreenRoot
             }
     }
+    }
+
+    Item {
+        id: introLayer
+        anchors.fill: parent
+        z: 30
     }
 }

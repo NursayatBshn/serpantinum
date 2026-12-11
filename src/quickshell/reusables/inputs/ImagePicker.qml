@@ -8,14 +8,21 @@ FilePicker {
 
     preferredWidth: Scaler.s(1180)
     previewWidth: Scaler.s(440)
-    titleText: typeof I18n !== "undefined" ? I18n.t("guide.file_picker.title") : "Choose image"
-    nameFilters: ["*.png", "*.jpg", "*.jpeg", "*.webp", "*.svg", "*.gif"]
+    titleText: videoOnly
+        ? (typeof I18n !== "undefined" ? I18n.t("guide.file_picker.video_title", "Choose video") : "Choose video")
+        : (typeof I18n !== "undefined" ? I18n.t("guide.file_picker.title") : "Choose image")
+    fileIcon: videoOnly ? "󰕧" : "󰋩"
+    property bool allowVideo: false
+    property bool videoOnly: false
+    property var imageFilters: ["*.png", "*.jpg", "*.jpeg", "*.webp", "*.svg", "*.gif"]
+    readonly property var videoFilters: ["*.mp4", "*.mkv", "*.webm", "*.mov"]
+    nameFilters: videoOnly ? videoFilters : (allowVideo ? imageFilters.concat(videoFilters) : imageFilters)
     showPreview: true
-    
-    places: [
-        { name: typeof I18n !== "undefined" ? I18n.t("guide.file_picker.places.home") : "Home", icon: "󰋜", path: "file://" + (Quickshell.env("HOME") || "") },
-        { name: typeof I18n !== "undefined" ? I18n.t("guide.file_picker.places.downloads") : "Downloads", icon: "󰇚", path: "file://" + (Quickshell.env("HOME") || "") + "/Downloads" },
-        { name: typeof I18n !== "undefined" ? I18n.t("guide.file_picker.places.pictures") : "Pictures", icon: "󰋩", path: "file://" + (Quickshell.env("HOME") || "") + "/Pictures" }
+
+    extraPlaces: videoOnly ? [
+        { name: typeof I18n !== "undefined" ? I18n.t("guide.file_picker.places.videos", "Videos") : "Videos", icon: "󰕧", path: "file://" + Caching.xdgVideosDir }
+    ] : [
+        { name: typeof I18n !== "undefined" ? I18n.t("guide.file_picker.places.pictures", "Pictures") : "Pictures", icon: "󰋩", path: "file://" + Caching.xdgPicturesDir }
     ]
 
     property bool showCircleMask: false
@@ -59,7 +66,7 @@ FilePicker {
 
                 Loader {
                     anchors.fill: parent
-                    active: imagePickerRoot.selectedIsVideo
+                    active: imagePickerRoot.opened && imagePickerRoot.selectedIsVideo
                     source: "ImagePickerVideo.qml"
                     onLoaded: item.picker = imagePickerRoot
                 }

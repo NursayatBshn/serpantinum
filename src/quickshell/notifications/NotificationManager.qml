@@ -2,6 +2,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Services.Notifications
+import "../"
 
 Item {
     id: root
@@ -28,6 +29,37 @@ Item {
         "slack": "slack",
         "spotify": "spotify"
     })
+
+    readonly property var notificationTypes: [
+        { id: "weather", file: "Weather.qml", minTimeoutMs: 0, appNames: ["weather"], imagePattern: /weather-kind-/ },
+        { id: "battery", file: "Battery.qml", minTimeoutMs: 10000, appNames: [], imagePattern: /battery-kind-/ },
+        { id: "screenshot", file: "Screenshot.qml", minTimeoutMs: 0, appNames: ["screenshot", "screen recorder"], imagePattern: null },
+        { id: "update", file: "Update.qml", minTimeoutMs: 0, appNames: ["update", "updater", "serpantinum updater"], imagePattern: null },
+        { id: "bluetooth", file: "Bluetooth.qml", minTimeoutMs: 0, appNames: ["bluetooth"], imagePattern: null }
+    ]
+
+    function resolveType(notif, basePrefix) {
+        let prefix = (basePrefix !== undefined && basePrefix !== null) ? String(basePrefix) : "types/";
+        let app = notif ? String(notif.appName || notif.displayName || "").toLowerCase().trim() : "";
+        let img = notif ? String(notif.image || notif.imagePath || "") : "";
+        for (let i = 0; i < root.notificationTypes.length; i++) {
+            let desc = root.notificationTypes[i];
+            let appMatch = desc.appNames.indexOf(app) !== -1;
+            let imgMatch = desc.imagePattern ? desc.imagePattern.test(img) : false;
+            if (appMatch || imgMatch) {
+                return {
+                    id: desc.id,
+                    componentUrl: prefix + desc.file,
+                    minTimeoutMs: desc.minTimeoutMs
+                };
+            }
+        }
+        return {
+            id: "default",
+            componentUrl: prefix + "Default.qml",
+            minTimeoutMs: 0
+        };
+    }
 
     signal popupAdded(int uid, var notif)
 
@@ -296,6 +328,28 @@ Item {
         }
         root._isBatchUpdating = false;
         rebuildGroups();
+    }
+
+    function invokeAction(n, identifier) {
+        if (!n || !n.actions) return;
+        let id = String(identifier || "");
+        for (let i = 0; i < n.actions.length; i++) {
+            if (n.actions[i].identifier === id) {
+                n.actions[i].invoke();
+                break;
+            }
+        }
+        if (id.startsWith("open-folder:")) {
+            let dir = "";
+            try {
+                dir = decodeURIComponent(id.substring(12));
+            } catch (e) {}
+            if (dir !== "") {
+                AppMatcher.execDetached(["sh", "-c", "if command -v ski >/dev/null 2>&1; then exec ski \"$1\"; else exec xdg-open \"$1\"; fi", "sh", dir + "/"]);
+            }
+        } else if (id.startsWith("open-settings:")) {
+            Quickshell.execDetached(["bash", Caching.serpantinumDir + "/scripts/settings.sh", "open", id.substring(14)]);
+        }
     }
 
     function removePopup(uid) {

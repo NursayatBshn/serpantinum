@@ -101,6 +101,15 @@ Stops the daemon and terminates all background shell workers (`serpantinum-core 
 
 Stops the daemon and starts it again.
 
+### `update`
+
+Manages self-updates for script-installed copies of Serpantinum:
+
+- `serpantinum update [--yes] [--no-restart]`: Check for a new release, download changed files, run any administrator system steps if required, and prompt to restart the shell.
+- `serpantinum update check [--json]`: Check for available updates without downloading. Exits `0` when up to date, `10` when an update is available, `2` for Nix or package-managed installs, and `1` on error.
+- `serpantinum update status [--json]`: Show current updater state, installed version, pending target, tier, and log path.
+- `serpantinum update rollback [--yes] [--no-restart]`: Switch back to the previous installed version and prompt to restart.
+
 ## Settings and state
 
 ### `config`
@@ -163,6 +172,7 @@ Captures screen images, records video, or decodes QR codes:
 - `serpantinum screenshot --edit`: Open screenshot in Satty image editor.
 - `serpantinum screenshot --record`: Toggle screen video recording (start or stop).
 - `serpantinum screenshot --scan-qr`: Scan selected region for QR codes.
+- `serpantinum screenshot --color-picker`: Open the screen color picker directly.
 - `serpantinum screenshot --geometry <X,Y WxH>`: Set capture crop region.
 - `serpantinum screenshot --monitor <name>`: Set target monitor output.
 - `serpantinum screenshot --backend <gpu-screen-recorder|wf-recorder>`: Set recording backend.
@@ -171,6 +181,13 @@ Captures screen images, records video, or decodes QR codes:
 - `serpantinum screenshot --mic-vol <0.0-1.0>`: Set microphone audio volume multiplier.
 - `serpantinum screenshot --mic-mute <true|false>`: Mute microphone audio in recording.
 - `serpantinum screenshot --mic-dev <name>`: Set microphone input device name.
+
+### `colorpicker`
+
+Opens the screen color picker directly on the focused monitor:
+
+- `serpantinum colorpicker`: Pick a pixel color and copy it to the clipboard.
+- `serpantinum colorpicker --monitor <name>`: Open the color picker on a specific monitor output.
 
 ### `volume`
 
