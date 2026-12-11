@@ -127,6 +127,20 @@ var SURFACES = {
             "right": { anchor: "left" }
         }
     },
+    "cheatsheet": {
+        id: "cheatsheet",
+        aliases: [],
+        host: "master",
+        comp: "cheatsheet/CheatsheetPopup.qml",
+        w: 1040,
+        h: 700,
+        pos: {
+            "top": { anchor: "center" },
+            "bottom": { anchor: "center" },
+            "left": { anchor: "center" },
+            "right": { anchor: "center" }
+        }
+    },
     "hidden": {
         id: "hidden",
         aliases: [],
