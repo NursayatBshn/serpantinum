@@ -56,6 +56,9 @@ case "$action" in
         if [ -d "$REPO_DIR/src" ]; then
             mkdir -p "$HOME_DIR/.local/share/serpantinum/src"
             rsync -av "$REPO_DIR/src/" "$HOME_DIR/.local/share/serpantinum/src/"
+            if [ -d "$HOME_DIR/.local/share/serpantinum/current/src" ]; then
+                rsync -av "$REPO_DIR/src/" "$HOME_DIR/.local/share/serpantinum/current/src/"
+            fi
         fi
         if [ -d "$REPO_DIR/bin" ]; then
             mkdir -p "$HOME_DIR/.local/share/serpantinum/bin"
