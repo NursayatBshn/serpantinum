@@ -20,7 +20,9 @@ slug: /cli/client
 | `info` | Print the current state of a setting. |
 | `set` | Change a setting. |
 | `trigger` | Run a one-off action. |
+| `timer`, `stopwatch`, `pomodoro` | Control the timers from the quick actions panel. |
 | `ipc` | Send raw IPC calls to the running shell. |
+| [`plugin`](#plugin) | Install, manage and develop plugins. |
 | `kill`, `restart` | Stop or restart the daemon. |
 | [Script shortcuts](#script-shortcuts) | Wrappers around the bundled scripts, such as `lock`, `volume` or `reboot`. |
 
@@ -29,6 +31,8 @@ slug: /cli/client
 - `-v, --verbose`: Enable verbose logging output.
 - `-V, --version`: Print installed version and exit.
 - `-h, --help`: Show usage help and exit.
+
+Every command also takes `-h` or `--help`, anywhere after the command name. It prints the command's arguments in the shell's language and runs nothing, so `serpantinum reboot --help` is safe. Add a topic to narrow it down: `serpantinum set wallpaper --help` lists only the wallpaper arguments. A command given wrong arguments prints its usage and points to its help.
 
 ## Commands
 
@@ -84,6 +88,7 @@ Runs standalone interface components in runner mode:
 
 Sends raw IPC calls directly to the running shell:
 
+- `serpantinum ipc show`: List the IPC targets and their methods.
 - `serpantinum ipc call <target> <method> [args...]`: Forward call to target object.
   - `ipc call main handleCommand <cmd> <target> <arg>`: Dispatch generic UI command.
   - `ipc call main forceReload`: Force reload shell components.
@@ -100,6 +105,44 @@ Stops the daemon and terminates all background shell workers (`serpantinum-core 
 ### `restart`
 
 Stops the daemon and starts it again.
+
+### `plugin`
+
+Installs, manages and develops [plugins](/plugins). It calls [`serpantinum-core plugins`](/core#plugins), and installing needs `git`.
+
+Manage:
+
+- `serpantinum plugin list`: List installed plugins with version, source, whether they are on, and whether they are checked.
+- `serpantinum plugin info <id>`: Show one plugin: source, commit, what it adds, permissions and manifest errors.
+- `serpantinum plugin search [query]`: Search the marketplace.
+- `serpantinum plugin install <id|owner/repo[@ref]|url> [--yes]`: Install a plugin. A marketplace plugin asks once, and `--yes` skips the question. Any other source is unchecked and needs a terminal and two typed `yes` answers, which `--yes` does not skip.
+- `serpantinum plugin update [<id>...] [--check] [--yes]`: Without ids, update the plugins that have a checked update. Name an unchecked plugin to update it, after two confirmations. An update that asks for new permissions asks `[y/N]` first, and `--yes` accepts. `--check` only lists updates.
+- `serpantinum plugin remove <id> [--purge]`: Remove a plugin. `--purge` also deletes its data.
+- `serpantinum plugin enable <id>`, `serpantinum plugin disable <id>`: Turn a plugin on or off.
+- `serpantinum plugin permissions <id> [grant|revoke <permission>]`: Show or change [permissions](/plugins/permissions).
+
+Control:
+
+- `serpantinum plugin ipc <id> [<method> [args...]]`: List a plugin's methods or call one. See [IPC](/plugins/ipc).
+- `serpantinum plugin window <id> <window> <open|close|toggle>`: Control a plugin window.
+- `serpantinum plugin popup <id> <popup> <open|close|toggle>`: Control a plugin popup.
+
+Develop:
+
+- `serpantinum plugin new <id> [dir]`: Create a plugin from the template.
+- `serpantinum plugin link <dir>`, `serpantinum plugin unlink <id>`: Load a local folder with live reload, or stop loading it.
+- `serpantinum plugin validate <dir>`: Check a plugin folder.
+- `serpantinum plugin logs <id> [-f]`: Show a plugin's log, and follow it with `-f`.
+
+`link` and `validate` warn when there is no usable [preview image](/plugins/publishing#preview-image). Publishing, installing and updating require one.
+
+Every command is explained in [Commands](/plugins/commands).
+
+```sh
+serpantinum plugin install someone.pomodoro
+serpantinum plugin permissions someone.pomodoro revoke clipboard
+serpantinum plugin window someone.pomodoro panel toggle
+```
 
 ### `update`
 
@@ -149,7 +192,7 @@ Changes a setting. Switches take `on`, `off` or `toggle` and default to `toggle`
 - `serpantinum set theme preset <name>`: Apply a bundled preset and turn Matugen off.
 - `serpantinum set theme app <id> [on|off|toggle]`: Recolor an app with the shell palette. See [App theming](../configure/AppTheming.md).
 - `serpantinum set lang <code>`
-- `serpantinum set wallpaper <path|random|next|prev|play|pause|clear> [screen]`: `screen` is a monitor name and defaults to `all`. A path may also take a transition after the screen.
+- `serpantinum set wallpaper <path|random|next|prev|play|pause|clear> [screen]`: `screen` is a monitor name and defaults to `all`. A path may also take a transition after the screen: `fade` (default), `wipe`, `circle`, `swipe`, `paint`, `wave`, `blinds`, `clock`, `hex` or `ink`.
 
 ### `trigger`
 
@@ -159,7 +202,46 @@ Runs a one-off action:
 - `serpantinum trigger notifications clear`: Clear all notifications.
 - `serpantinum trigger firstlaunch <trigger|reset>`: Run or reset the first launch setup.
 - `serpantinum trigger theme reload`: Reload colors.
-- `serpantinum trigger theme generate <image> [mode] [scheme]`: Generate colors from an image.
+- `serpantinum trigger theme generate <image> [dark|light] [scheme]`: Generate colors from an image. `scheme` is a Matugen scheme such as `scheme-tonal-spot`.
+
+## Timers
+
+These commands drive the same timer, stopwatch and pomodoro as the quick actions panel and the timer widget. Changes show up in the shell right away and survive restarts.
+
+Durations accept `25` (minutes), `25m`, `1h30m`, `90s`, `05:00` or `1:30:00`, up to 99 hours 59 minutes 59 seconds.
+
+`status` prints the state as JSON. Add a key to print just that value, for example `serpantinum timer status remaining`.
+
+### `timer`
+
+- `serpantinum timer start [duration]`: Start or resume the countdown. With a duration, start a new countdown of that length.
+- `serpantinum timer pause`: Pause the countdown.
+- `serpantinum timer toggle`: Pause if running, otherwise start.
+- `serpantinum timer reset`: Stop and return to the preset length.
+- `serpantinum timer set <duration>`: Stop and set a new preset length without starting.
+- `serpantinum timer status [running|remaining|remainingMs|preset|presetMs]`
+
+### `stopwatch`
+
+- `serpantinum stopwatch start`: Start or resume.
+- `serpantinum stopwatch pause`: Pause.
+- `serpantinum stopwatch toggle`: Pause if running, otherwise start.
+- `serpantinum stopwatch lap`: Record a lap. Fails if the stopwatch is not running.
+- `serpantinum stopwatch reset`: Stop, clear the time and laps.
+- `serpantinum stopwatch status [running|elapsed|elapsedMs|laps]`
+
+### `pomodoro`
+
+- `serpantinum pomodoro start`: Start or resume the current phase.
+- `serpantinum pomodoro pause`: Pause.
+- `serpantinum pomodoro toggle`: Pause if running, otherwise start.
+- `serpantinum pomodoro skip`: End the current phase and move to the next one.
+- `serpantinum pomodoro set <setting> <value>`: Change a phase length in minutes or the number of sessions before a long break:
+  - `work`: 5 to 60
+  - `short`: 1 to 15
+  - `long`: 5 to 45
+  - `sessions`: 1 to 10
+- `serpantinum pomodoro status [running|phase|remaining|remainingMs|session|work|short|long|sessions]`: `phase` is `focus`, `short_break` or `long_break`, and `session` counts finished focus sessions.
 
 ## Script shortcuts
 
@@ -169,18 +251,28 @@ Captures screen images, records video, or decodes QR codes:
 
 - `serpantinum screenshot`: Open interactive selection and recording overlay.
 - `serpantinum screenshot --full`: Capture focused monitor immediately.
-- `serpantinum screenshot --edit`: Open screenshot in Satty image editor.
+- `serpantinum screenshot --edit`: Open the overlay with the drawing tools ready. Add `--full` to start with the whole monitor selected.
 - `serpantinum screenshot --record`: Toggle screen video recording (start or stop).
 - `serpantinum screenshot --scan-qr`: Scan selected region for QR codes.
+- `serpantinum screenshot --ocr`: Copy the text in the selected region.
 - `serpantinum screenshot --color-picker`: Open the screen color picker directly.
 - `serpantinum screenshot --geometry <X,Y WxH>`: Set capture crop region.
 - `serpantinum screenshot --monitor <name>`: Set target monitor output.
 - `serpantinum screenshot --backend <gpu-screen-recorder|wf-recorder>`: Set recording backend.
+- `serpantinum screenshot --fps <number>`: Set recording frame rate (default `60`).
+- `serpantinum screenshot --quality <medium|high|very_high|ultra>`: Set recording quality (default `very_high`).
 - `serpantinum screenshot --desk-vol <0.0-1.0>`: Set desktop audio volume multiplier.
 - `serpantinum screenshot --desk-mute <true|false>`: Mute desktop audio in recording.
 - `serpantinum screenshot --mic-vol <0.0-1.0>`: Set microphone audio volume multiplier.
 - `serpantinum screenshot --mic-mute <true|false>`: Mute microphone audio in recording.
 - `serpantinum screenshot --mic-dev <name>`: Set microphone input device name.
+
+The screenshot overlay also uses these:
+
+- `serpantinum screenshot --copy-color <value>`: Copy a color and show it in a notification.
+- `serpantinum screenshot --color-hex <value>`, `--color-rgb <value>`, `--color-hsl <value>`: Other formats of that color to show in the notification.
+- `serpantinum screenshot --quiet`: Copy the color without a notification.
+- `serpantinum screenshot --source <image> --crop <X,Y WxH> --logical-size <WxH>`: Crop an image that was already captured instead of capturing again. The crop region refers to a screen of the logical size.
 
 ### `colorpicker`
 
@@ -209,7 +301,6 @@ Controls display backlight and external monitor brightness:
 - `serpantinum brightness raise`: Increase brightness by 5%.
 - `serpantinum brightness lower`: Decrease brightness by 5%.
 - `serpantinum brightness backend`: Print active backend (`backlight`, `ddc`, or `none`).
-- `serpantinum brightness watch`: Watch backlight changes with inotify.
 
 ### `weather`
 
@@ -249,6 +340,7 @@ Sets geographic coordinates manually:
 Controls color temperature and the day/night schedule through [serpantinum-gamma](https://github.com/ilyamiro/serpantinum-gamma), which it starts when needed. Serpantinum stops it on exit, and the compositor then restores normal colors.
 
 - `serpantinum gamma set <temperature> [output] [mode] [latitude] [longitude]`: Set temperature (1000-10000K) manually (`mode=manual`), or use it as the night temperature of the solar schedule (`mode=auto`). Without coordinates, or with `0 0`, the schedule fades to night at 19:00 and to day at 06:30. Without an output, every output is changed.
+- `serpantinum gamma apply <latitude> <longitude> <[output=]action>...`: Change several outputs at once. Each action is a temperature, `reset` or `auto:<night temperature>`.
 - `serpantinum gamma reset [output]`: Reset color temperature to 6500K daylight neutral and turn the schedule off.
 - `serpantinum gamma status [output]`: Print status (`running` or `stopped`).
 - `serpantinum gamma start`: Start serpantinum-gamma if it is not running.
@@ -260,6 +352,8 @@ Controls color temperature and the day/night schedule through [serpantinum-gamma
 Activates lock screen:
 
 - `serpantinum lock`: Trigger lock screen interface immediately.
+- `serpantinum lock --static`: Lock right away, without the intro animation.
+- `serpantinum lock --reauth`: Restart password and fingerprint checks on the lock screen.
 
 ### `redactor`
 
@@ -297,7 +391,7 @@ Terminates desktop session:
 
 ## Keybinding examples
 
-Panels and workspaces go through `msg`, everything else through `set`, `trigger` or the script shortcuts:
+Panels and workspaces go through `msg`, timers through `timer`, `stopwatch` and `pomodoro`, and everything else through `set`, `trigger` or the script shortcuts:
 
 ```
 serpantinum msg toggle launcher
@@ -307,6 +401,8 @@ serpantinum set notifications dnd toggle
 serpantinum set wallpaper random
 serpantinum set idle caffeine toggle
 serpantinum trigger notifications clear
+serpantinum timer start 25m
+serpantinum pomodoro toggle
 serpantinum volume raise
 serpantinum screenshot --full
 ```

@@ -24,8 +24,9 @@
       "source": "ipapi.co",
       "updated_at": 1794424457
     },
-    "sfxVolume": 100,
-    "quickactions": true
+    "sfxVolume": 8,
+    "quickactions": true,
+    "screenshotCaptureOnRelease": true
   },
   "syspanel": {
     "clipExpandProgress": 0,
@@ -33,11 +34,11 @@
     "clipState": 1
   },
   "bar": {
-    "position": "top",
+    "position": "bottom",
     "width": 100,
-    "height": 40,
+    "height": 42,
     "opacity": 100,
-    "style": "modular",
+    "style": "fill",
     "time": {
       "format": "HH:mm:ss"
     },
@@ -47,16 +48,14 @@
       "left": [
         "left",
         "workspaces",
-        "sysmon"
+        "media"
       ],
       "center": [
-        [
-          "timedate",
-          "media",
-          "weather"
-        ]
+        "focus"
       ],
       "right": [
+        "sysmon",
+        "timedate",
         "info",
         "tray",
         [
@@ -71,7 +70,6 @@
     "distinctPills": false,
     "centerByEdges": true,
     "groupColors": {
-      "g_timedate": "#9accfa",
       "g_kb": "#4f4061"
     },
     "menuItems": [
@@ -80,18 +78,17 @@
       "shuffle"
     ],
     "menuStyle": "icon",
-    "workspacesStyle": "pacman",
+    "workspacesStyle": "christmas-2",
     "timeShowDate": true,
     "timeStyle": "material",
     "visBarCount": 16,
     "visAlignment": "center",
     "visContinuous": false,
-    "sysmonStyle": "wave",
+    "sysmonStyle": "circle",
     "sysmonStats": [
       "cpu",
       "ram",
-      "temp",
-      "disk"
+      "temp"
     ],
     "batShowPercent": true,
     "batShowIcon": true,
@@ -104,7 +101,7 @@
     "volStyle": "button",
     "volShowIcon": true,
     "kbShowIcon": true,
-    "kbStyle": "text",
+    "kbStyle": "button",
     "mediaInfoMode": "author",
     "mediaWidth": 150,
     "mediaHideWhenIdle": true,
@@ -118,10 +115,12 @@
           "count": 10
         }
       }
-    }
+    },
+    "focusStyle": "prism",
+    "mediaStyle": "classic"
   },
   "theme": {
-    "fontFamily": "JetBrains Mono SemiBold",
+    "fontFamily": "JetBrains Mono",
     "borderRadius": 16,
     "activePreset": "Matugen",
     "matugen": true,
@@ -152,7 +151,7 @@
     },
     "blurBackground": true,
     "blurStyle": "blur",
-    "elementOpacity": 38,
+    "elementOpacity": 30,
     "apps": [
       "cava",
       "gtk",
@@ -174,16 +173,6 @@
         "resumeCommand": "",
         "isCustom": false
       },
-      "dpms": {
-        "id": "dpms",
-        "timeout": 450,
-        "enabled": true,
-        "respectInhibitors": true,
-        "mprisInhibit": true,
-        "command": "",
-        "resumeCommand": "",
-        "isCustom": false
-      },
       "lock": {
         "id": "lock",
         "timeout": 300,
@@ -193,6 +182,20 @@
         "command": "",
         "resumeCommand": "",
         "isCustom": false
+      },
+      "dpms": {
+        "id": "dpms",
+        "name": "Display Off (DPMS)",
+        "timeout": 450,
+        "enabled": true,
+        "respectInhibitors": true,
+        "mprisInhibit": true,
+        "warningTimeout": 0,
+        "warningCommand": "",
+        "beforeCommand": "",
+        "resumeCommand": "",
+        "isCustom": false,
+        "command": ""
       },
       "suspend": {
         "id": "suspend",
@@ -207,73 +210,51 @@
     },
     "manualInhibit": false,
     "caffeineStartTime": 0,
-    "caffeineEndTime": 0
+    "caffeineEndTime": 0,
+    "customActions": []
   },
   "notifications": {
     "dnd": true,
     "position": "top right",
     "sound": true,
-    "soundFile": "/home/nursayat/.local/share/serpantinum/src/assets/sounds/notifications/Botanica.wav",
+    "soundFile": "/home/nursayat/.local/share/serpantinum/versions/2.7.3-ab9f149ba9aa/src/assets/sounds/notifications/Botanica.wav",
     "horizontalPosition": 97,
-    "verticalPosition": 9
+    "verticalPosition": 9,
+    "updateStyle": "material"
   },
   "display": {
     "monitors": {
       "eDP-1": {
         "enabled": false,
         "scale": 0.8,
-        "temperature": 12
+        "temperature": 30
       }
     }
   },
   "dock": {
     "enabled": true,
-    "position": "bottom",
+    "position": "right",
     "onTop": true,
-    "elementSize": 50,
+    "elementSize": 58,
     "floating": false,
     "background": true,
     "exclusive": false,
     "autohide": false,
     "smartAutohide": true,
-    "autohideTimeout": 1000,
+    "autohideTimeout": 250,
     "editing": false,
     "apps": [
       {
-        "name": "kitty",
-        "comment": "Fast, feature-rich, GPU based terminal",
-        "desktop_id": "kitty",
-        "icon": "kitty"
-      },
-      {
-        "name": "Dolphin",
-        "comment": "Manage your files",
-        "desktop_id": "org.kde.dolphin",
-        "icon": "org.kde.dolphin"
-      },
-      {
-        "name": "Firefox",
-        "comment": "Fast and private browser",
-        "desktop_id": "firefox",
-        "icon": "firefox"
+        "name": "Telegram",
+        "comment": "New era of messaging",
+        "desktop_id": "org.telegram.desktop",
+        "icon": "org.telegram.desktop"
       },
       {
         "name": "Google Chrome",
         "comment": "Access the Internet",
         "desktop_id": "google-chrome",
         "icon": "google-chrome"
-      },
-      {
-        "name": "VSCodium",
-        "comment": "Code Editing. Redefined.",
-        "desktop_id": "codium",
-        "icon": "vscodium"
-      },
-      {
-        "name": "Telegram",
-        "comment": "New era of messaging",
-        "desktop_id": "org.telegram.desktop",
-        "icon": "org.telegram.desktop"
       },
       {
         "name": "Liner",
@@ -312,7 +293,7 @@
     "scrollingElements": 7,
     "maxVisibleElements": 7,
     "maxElements": 7,
-    "hoverScale": 128,
+    "hoverScale": 136,
     "cascadeScale": true,
     "focusRunning": true,
     "showRunningIndicators": true,
@@ -338,7 +319,8 @@
     "dockOpacity": 32,
     "showNotifBadges": true,
     "notifBadgeStyle": "count",
-    "notifBadgeColor": "red"
+    "notifBadgeColor": "red",
+    "iconsOnly": true
   },
   "wallpaperDir": "/home/nursayat/Pictures/Wallpapers",
   "lockscreen": {
@@ -348,15 +330,18 @@
     "fingerprintMaxAttempts": 5,
     "backgroundMode": "follow",
     "customBackground": "",
-    "promptBackdropMode": "desktop"
+    "promptBackdropMode": "wallpaper",
+    "introMode": "random",
+    "wallpaperBlur": 50
   },
   "launcher": {
-    "position": "center",
-    "width": 600,
+    "position": "top",
+    "width": 700,
     "itemCount": 6,
     "terminalCommand": "kitty -e",
     "smartRanking": true,
-    "searchProvider": "google"
+    "searchProvider": "google",
+    "appLayout": "grid"
   },
   "wallpaperTransition": {
     "mode": "random",

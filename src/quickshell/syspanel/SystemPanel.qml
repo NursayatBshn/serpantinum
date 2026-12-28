@@ -150,7 +150,7 @@ HostedPanel {
                 slidersBox.brightnessSlider.value = root.sysBrightness;
             }
 
-            if (root.usesDdcBrightness) {
+            if (!Brightness.isBacklight) {
                 Brightness.refresh();
                 briPollerTimer.interval = 10000;
                 briPollerTimer.restart();
@@ -172,7 +172,7 @@ HostedPanel {
             NotificationManager.sysPanelOpen = true;
             resetAndPlayIntro();
             root.scheduleFocus();
-            if (root.usesDdcBrightness) {
+            if (!Brightness.isBacklight) {
                 Brightness.refresh();
                 briPollerTimer.interval = 10000;
                 briPollerTimer.restart();
@@ -408,7 +408,7 @@ HostedPanel {
                             size: root.s(34)
                             cornerRadius: root.s(8)
                             imageRadius: root.s(8)
-                            source: SystemInfo.avatarPath !== "" ? "file://" + SystemInfo.avatarPath : ""
+                            source: Caching.fileUrl(SystemInfo.avatarPath)
                             backgroundColor: SystemInfo.avatarPath === "" ? ThemeBackend.surface1 : "transparent"
 
                             Text {

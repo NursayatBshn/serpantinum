@@ -81,6 +81,8 @@ Keybinds belong to the compositor, not the shell, and **a keybinds tab is not co
 Your edits survive updates. They do **not** survive "Reinstall".
 
 ### 7. How do I add a Russian (or any other) keyboard layout?
+The installer keeps the layouts in use when it writes the compositor config. To change them later:
+
 Hyprland: open `~/.config/hypr/config/settings.lua` and change the input block:
 ```lua
 kb_layout  = "us,ru",
@@ -153,7 +155,7 @@ remember_window_size no
 - **Garbled text after updating to 2.7.0:** `rm ~/.local/state/serpantinum/fonts_cache.txt`, then `serpantinum restart`.
 
 ### 15. Notifications look like plain blue boxes, show in the wrong place, or don't appear in the notification center. Waybar shows up.
-Another notification daemon or bar is running: **mako, dunst, swaync, kdeconnect, Waybar**, or a leftover shell. Remove it from autostart or uninstall it, then reboot.
+Another notification server or bar is running. Serpantinum stops **mako, dunst, swaync** and similar daemons by itself when it starts, without uninstalling or disabling them, so update first if one of them still shows up. Anything else, such as **Waybar**, a leftover shell or another desktop's own notifications, has to be removed from autostart or uninstalled, then reboot.
 If `notify-send` shows nothing at all, check whether **Do not disturb** is on in the side panel.
 
 ### 16. App icons are missing or show as purple/black squares
@@ -257,14 +259,15 @@ The installer menu has an **Uninstall** option. To simply go back to KDE/GNOME, 
 ### 32. What does telemetry collect? Can I turn it off?
 - **Daily ping:** once a day the shell sends one **empty** request that only increments a counter. It carries no ID, version or system info. Turn it off in **Settings → General → Daily ping**.
 - **Installer report:** the installer and updates report version, distro, compositor and hardware model, plus any failed packages, so broken installs can be found. Turn it off with **Anonymous telemetry** in the installer menu.
+- **Install counts:** installing a community preset or marketplace plugin adds one to the number on its page. Only its id is sent.
 - Full details: [Telemetry](/telemetry).
 
 ### 33. Will you add a keybind editor, display settings, VPN toggle, AI chat, Ubuntu support, your own distro…?
-No. Keybinds, monitors, keyboard and input belong to the compositor. A VPN toggle, AI assistant widget, own distro and apt-based distros are out of scope. **Plugins** are planned, and niche features will be able to live there.
+No. Keybinds, monitors, keyboard and input belong to the compositor. A VPN toggle, AI assistant widget, own distro and apt-based distros are out of scope. Niche features belong in [plugins](/plugins). You can install them from the [marketplace](/marketplace), or [write your own](/plugins/getting-started).
 
 ### 34. Where do I report bugs, suggest features or contribute?
 - **Bugs:** open an issue with the [bug report form](https://github.com/ilyamiro/serpantinum/issues/new?template=bug_report.yml). Fill in every field: your version (`serpantinum -V`), distro, compositor, GPU, exact steps, and logs from running `serpantinumd start` in a terminal. Reports without these details usually can't be fixed.
-- **Community:** this Telegram group and **r/serpantinum**. There's no Discord.
+- **Community:** this Telegram group, the [Discord server](https://discord.gg/5MgShdKbSv) and **r/serpantinum**.
 - **PRs:** welcome, but keep them small and focused. Translations are a single `src/assets/languages/<code>.json` file.
 - **Reusing the design:** allowed under AGPL-3.0, with credit.
 - **Support:** Ko-fi (ko-fi.com/ilyamiro).

@@ -101,6 +101,8 @@ Item {
                         source: mediaImage
                         maskEnabled: true
                         maskSource: maskRect
+                        maskThresholdMin: 0.5
+                        maskSpreadAtMin: 1.0
                     }
                 }
             }
@@ -143,9 +145,7 @@ Item {
             btnPopAnim.start();
             root.flashOpacity = 0.3;
             btnFlashAnim.start();
-            if (typeof Sounds !== "undefined") {
-                Sounds.playSfx(root.clickSound);
-            }
+            Sounds.playSfx(root.clickSound);
             root.clicked();
         }
 
