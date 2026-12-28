@@ -63,6 +63,10 @@ case "$action" in
         if [ -d "$REPO_DIR/bin" ]; then
             mkdir -p "$HOME_DIR/.local/share/serpantinum/bin"
             rsync -av "$REPO_DIR/bin/" "$HOME_DIR/.local/share/serpantinum/bin/"
+            if [ -d "$HOME_DIR/.local/share/serpantinum/current/bin" ]; then
+                chmod -R u+w "$HOME_DIR/.local/share/serpantinum/current/bin" 2>/dev/null || true
+                rsync -av "$REPO_DIR/bin/" "$HOME_DIR/.local/share/serpantinum/current/bin/"
+            fi
         fi
         
         echo ""
