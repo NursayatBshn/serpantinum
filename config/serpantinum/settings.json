@@ -282,8 +282,8 @@
       },
       {
         "name": "Antigravity",
-        "comment": "Antigravity - Agentic Desktop Application",
-        "desktop_id": "antigravity",
+        "comment": "Experience liftoff",
+        "desktop_id": "antigravity-app.desktop",
         "icon": "antigravity"
       }
     ],
@@ -385,6 +385,14 @@
     "showNumLock": true,
     "showAirplane": true,
     "attachToBar": true
+  },
+  "wallpaperCarousel": {
+    "enabled": true
+  },
+  "plugins": {
+    "yeppy-max.ascii-gif": {
+      "enabled": true,
+      "revoked": []
+    }
   }
 }
-
