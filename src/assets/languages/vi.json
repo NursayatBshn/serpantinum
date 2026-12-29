@@ -305,6 +305,10 @@
         "title": "Thao tác nhanh",
         "desc": "Bật lớp phủ thao tác nhanh nổi"
       },
+      "quickactions_fullscreen": {
+        "title": "Giải phóng các cạnh khi toàn màn hình",
+        "desc": "Không mở thao tác nhanh từ các cạnh màn hình khi có cửa sổ toàn màn hình"
+      },
       "daily_ping": {
         "title": "Ping hằng ngày",
         "desc": "Gửi một yêu cầu trống mỗi ngày để đếm số người dùng hoạt động. Không kèm theo dữ liệu nào"
@@ -1741,6 +1745,7 @@
         "launcher": "Nhà cung cấp trình khởi chạy",
         "quickActions": "Thao tác nhanh",
         "settingsTabs": "Thẻ cài đặt",
+        "settingsCards": "Khung cài đặt",
         "menuItems": "Mục menu",
         "ipc": "Phương thức IPC"
       },
@@ -3379,10 +3384,9 @@
     "title": "Có gì mới",
     "exit": "Thoát",
     "notes": {
-      "plugins": "Plugin: thêm mô-đun thanh, widget và nhiều thứ khác từ kho trên serpantinum.dev",
-      "draw": "Vẽ lên ảnh chụp màn hình ngay khi chụp",
-      "recording": "Tùy chọn chất lượng và tốc độ khung hình khi quay màn hình",
-      "privacy": "Chỉ báo quyền riêng tư: xem ứng dụng nào đang dùng camera hoặc micro",
+      "wellbeing": "Sức khỏe số được thiết kế lại: biểu đồ rõ ràng hơn, điều hướng dễ hơn và hoàn tác khi xóa giới hạn",
+      "settings_tabs": "Plugin có thể thêm thẻ riêng vào phần cài đặt",
+      "marketplace": "Mở kho plugin ngay từ thẻ chào mừng",
       "fixes": "Sửa lỗi và cải thiện hiệu năng"
     },
     "christmas": {

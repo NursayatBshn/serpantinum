@@ -305,6 +305,10 @@
         "title": "Schnellaktionen",
         "desc": "Schwebendes Schnellaktions-Overlay aktivieren"
       },
+      "quickactions_fullscreen": {
+        "title": "Ränder im Vollbild freigeben",
+        "desc": "Schnellaktionen nicht über die Bildschirmränder öffnen, solange ein Fenster im Vollbild ist"
+      },
       "daily_ping": {
         "title": "Täglicher Ping",
         "desc": "Sendet einmal täglich eine leere Anfrage, um aktive Nutzer zu zählen. Es werden keine Daten übertragen"
@@ -1742,6 +1746,7 @@
         "launcher": "Launcher-Anbieter",
         "quickActions": "Schnellaktionen",
         "settingsTabs": "Einstellungs-Tabs",
+        "settingsCards": "Einstellungs-Karten",
         "menuItems": "Menüeinträge",
         "ipc": "IPC-Methoden"
       },
@@ -3380,10 +3385,9 @@
     "title": "Was ist neu",
     "exit": "Beenden",
     "notes": {
-      "plugins": "Plugins: Leistenmodule, Widgets und mehr aus dem Marktplatz auf serpantinum.dev",
-      "draw": "Direkt beim Aufnehmen auf Screenshots zeichnen",
-      "recording": "Qualität und Bildrate für Bildschirmaufnahmen wählbar",
-      "privacy": "Datenschutzanzeige: sehen, welche Apps Kamera oder Mikrofon nutzen",
+      "wellbeing": "Digitales Wohlbefinden neu gestaltet: klarere Diagramme, einfachere Navigation und Rückgängig für entfernte Limits",
+      "settings_tabs": "Plugins können eigene Tabs in den Einstellungen hinzufügen",
+      "marketplace": "Den Plugin-Marktplatz direkt über den Willkommens-Tab öffnen",
       "fixes": "Fehlerbehebungen und Leistungsverbesserungen"
     },
     "christmas": {

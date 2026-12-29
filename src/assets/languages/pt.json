@@ -305,6 +305,10 @@
         "title": "Ações rápidas",
         "desc": "Ativa o overlay flutuante de ações rápidas"
       },
+      "quickactions_fullscreen": {
+        "title": "Liberar as bordas em tela cheia",
+        "desc": "Não abrir as ações rápidas pelas bordas da tela enquanto uma janela estiver em tela cheia"
+      },
       "daily_ping": {
         "title": "Ping diário",
         "desc": "Envia uma solicitação vazia por dia para contar usuários ativos. Nenhum dado é anexado"
@@ -1741,6 +1745,7 @@
         "launcher": "Provedores do lançador",
         "quickActions": "Ações rápidas",
         "settingsTabs": "Abas de configurações",
+        "settingsCards": "Cartões de configurações",
         "menuItems": "Itens de menu",
         "ipc": "Métodos IPC"
       },
@@ -3379,10 +3384,9 @@
     "title": "Novidades",
     "exit": "Sair",
     "notes": {
-      "plugins": "Plugins: adicione módulos da barra, widgets e mais pela loja em serpantinum.dev",
-      "draw": "Desenhe nas capturas de tela enquanto as faz",
-      "recording": "Opções de qualidade e taxa de quadros para gravações de tela",
-      "privacy": "Indicador de privacidade: veja quais apps usam a câmera ou o microfone",
+      "wellbeing": "Bem-estar digital redesenhado: gráficos mais claros, navegação mais fácil e opção de desfazer a remoção de limites",
+      "settings_tabs": "Plugins podem adicionar suas próprias abas às configurações",
+      "marketplace": "Abra a loja de plugins direto da aba de boas-vindas",
       "fixes": "Correções de bugs e melhorias de desempenho"
     },
     "christmas": {

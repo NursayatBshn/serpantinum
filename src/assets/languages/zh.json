@@ -305,6 +305,10 @@
         "title": "快捷操作",
         "desc": "启用悬浮快捷操作面板"
       },
+      "quickactions_fullscreen": {
+        "title": "全屏时释放屏幕边缘",
+        "desc": "有窗口全屏时，不从屏幕边缘打开快捷操作"
+      },
       "daily_ping": {
         "title": "每日 ping",
         "desc": "每天发送一次空请求以统计活跃用户。不附带任何数据"
@@ -1741,6 +1745,7 @@
         "launcher": "启动器提供者",
         "quickActions": "快捷操作",
         "settingsTabs": "设置标签页",
+        "settingsCards": "设置卡片",
         "menuItems": "菜单项",
         "ipc": "IPC 方法"
       },
@@ -3379,10 +3384,9 @@
     "title": "新功能",
     "exit": "退出",
     "notes": {
-      "plugins": "插件：从 serpantinum.dev 的插件市场添加栏模块、小组件等",
-      "draw": "截图时直接在画面上绘制",
-      "recording": "屏幕录制的画质和帧率选项",
-      "privacy": "隐私指示器：查看哪些应用正在使用摄像头或麦克风",
+      "wellbeing": "全新设计的数字健康：图表更清晰、导航更轻松，并可撤销对限制的移除",
+      "settings_tabs": "插件可以在设置中添加自己的标签页",
+      "marketplace": "直接从欢迎标签页打开插件市场",
       "fixes": "错误修复和性能改进"
     },
     "christmas": {

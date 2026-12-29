@@ -305,6 +305,10 @@
         "title": "快速控制項目",
         "desc": "啟用浮動快速控制面板"
       },
+      "quickactions_fullscreen": {
+        "title": "全螢幕時釋放螢幕邊緣",
+        "desc": "有視窗全螢幕時，不從螢幕邊緣開啟快速控制項目"
+      },
       "daily_ping": {
         "title": "每日 ping",
         "desc": "每天傳送一次空白請求以統計活躍使用者。不附帶任何資料"
@@ -1741,6 +1745,7 @@
         "launcher": "啟動器提供者",
         "quickActions": "快速動作",
         "settingsTabs": "設定分頁",
+        "settingsCards": "設定卡片",
         "menuItems": "選單項目",
         "ipc": "IPC 方法"
       },
@@ -3379,10 +3384,9 @@
     "title": "新功能",
     "exit": "退出",
     "notes": {
-      "plugins": "外掛：從 serpantinum.dev 的外掛市集新增列模組、小工具等",
-      "draw": "截圖時直接在畫面上繪製",
-      "recording": "螢幕錄影的畫質和影格率選項",
-      "privacy": "隱私指示器：查看哪些應用程式正在使用相機或麥克風",
+      "wellbeing": "全新設計的數位健康：圖表更清晰、導覽更輕鬆，並可復原已移除的限制",
+      "settings_tabs": "外掛可以在設定中加入自己的分頁",
+      "marketplace": "直接從歡迎分頁開啟外掛市集",
       "fixes": "錯誤修正與效能改善"
     },
     "christmas": {

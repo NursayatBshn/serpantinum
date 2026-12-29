@@ -305,6 +305,10 @@
         "title": "Azioni rapide",
         "desc": "Attiva il pannello fluttuante per le azioni rapide"
       },
+      "quickactions_fullscreen": {
+        "title": "Libera i bordi a schermo intero",
+        "desc": "Non aprire le azioni rapide dai bordi dello schermo mentre una finestra è a schermo intero"
+      },
       "daily_ping": {
         "title": "Ping giornaliero",
         "desc": "Invia una richiesta vuota al giorno per contare gli utenti attivi. Nessun dato allegato"
@@ -1741,6 +1745,7 @@
         "launcher": "Provider del launcher",
         "quickActions": "Azioni rapide",
         "settingsTabs": "Schede delle impostazioni",
+        "settingsCards": "Riquadri delle impostazioni",
         "menuItems": "Voci di menu",
         "ipc": "Metodi IPC"
       },
@@ -3379,10 +3384,9 @@
     "title": "Novità",
     "exit": "Esci",
     "notes": {
-      "plugins": "Plugin: aggiungi moduli della barra, widget e altro dal marketplace su serpantinum.dev",
-      "draw": "Disegna sugli screenshot mentre li fai",
-      "recording": "Opzioni di qualità e fotogrammi al secondo per le registrazioni dello schermo",
-      "privacy": "Indicatore della privacy: scopri quali app usano la fotocamera o il microfono",
+      "wellbeing": "Benessere digitale rinnovato: grafici più chiari, navigazione più semplice e annullamento per i limiti rimossi",
+      "settings_tabs": "I plugin possono aggiungere le proprie schede alle impostazioni",
+      "marketplace": "Apri il marketplace dei plugin direttamente dalla scheda di benvenuto",
       "fixes": "Correzioni di bug e miglioramenti delle prestazioni"
     },
     "christmas": {

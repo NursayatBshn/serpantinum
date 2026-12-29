@@ -305,6 +305,10 @@
         "title": "Sürətli əməliyyatlar",
         "desc": "Üzən sürətli əməliyyatlar qatını aktivləşdir"
       },
+      "quickactions_fullscreen": {
+        "title": "Tam ekranda kənarları boşalt",
+        "desc": "Pəncərə tam ekranda olarkən sürətli əməliyyatları ekranın kənarlarından açma"
+      },
       "daily_ping": {
         "title": "Gündəlik pinq",
         "desc": "Aktiv istifadəçiləri saymaq üçün gündə bir boş sorğu göndərir. Heç bir məlumat əlavə edilmir"
@@ -1741,6 +1745,7 @@
         "launcher": "Başladıcı provayderləri",
         "quickActions": "Sürətli əməliyyatlar",
         "settingsTabs": "Tənzimləmə vərəqləri",
+        "settingsCards": "Tənzimləmə kartları",
         "menuItems": "Menyu elementləri",
         "ipc": "IPC metodları"
       },
@@ -3379,10 +3384,9 @@
     "title": "Yeniliklər",
     "exit": "Çıx",
     "notes": {
-      "plugins": "Plaginlər: serpantinum.dev saytındakı mağazadan panel modulları, vidjetlər və daha çoxunu əlavə edin",
-      "draw": "Ekran görüntüsünün üzərində birbaşa çəkin",
-      "recording": "Ekran yazıları üçün keyfiyyət və kadr tezliyi seçimləri",
-      "privacy": "Məxfilik göstəricisi: hansı tətbiqlərin kamera və ya mikrofondan istifadə etdiyini görün",
+      "wellbeing": "Yenilənmiş rəqəmsal rifah: daha aydın qrafiklər, daha asan naviqasiya və silinmiş limitləri geri qaytarmaq imkanı",
+      "settings_tabs": "Plaginlər parametrlərə öz vərəqlərini əlavə edə bilər",
+      "marketplace": "Plagin mağazasını birbaşa salamlama vərəqindən açın",
       "fixes": "Xəta düzəlişləri və performans təkmilləşdirmələri"
     },
     "christmas": {
